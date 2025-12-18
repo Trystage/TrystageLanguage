@@ -1,0 +1,29 @@
+# MYSQL, YML
+storage: "MYSQL"
+# If u use mysql, insert Language by using
+# INSERT INTO menu_languages (lang_key, display_name, name, aliases, icon, lore, click, display_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+# example: INSERT INTO menu_languages (lang_key, display_name, name, aliases, icon, lore, click, display_order) VALUES (en_US, English, ?, ?, ?, ?, ?, ?)
+mysql:
+  host: "localhost"
+  port: 3306
+  database: "TrystageServer"
+  user: "TrystageServer"
+  passwd: "TrystageServer"
+menu:
+  title: "[lang]menu.lang.title[/lang]"
+  rows: 6
+  items:
+    # Close item
+    close:
+      name: "[lang]menu.general.close.name[/lang]"
+      material: BARRIER
+      lore:
+        - ""
+    language:
+      name: "&a{language}"
+      selected: "&aSelected!"
+message:
+  invalid-lang: "&aInvalid language '{target}'! Valid languages: &e{languages}"
+  selected: "&aSelected language: &eEnglish"
+  only-player: "&aOnly Player can run this command!"
+command: "/triton setlanguage {iso}"
